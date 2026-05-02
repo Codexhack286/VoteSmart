@@ -22,7 +22,7 @@ VoteSmart is a production-grade, interactive web application designed to empower
 
 - **Framework**: [React 19](https://react.dev/) + [Vite 8](https://vitejs.dev/)
 - **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
-- **AI**: [Google Gemini SDK](https://ai.google.dev/) (`gemini-1.5-flash`)
+- **AI**: [Google Gemini SDK](https://ai.google.dev/) (`gemini-2.5-flash`)
 - **Maps**: [Leaflet](https://leafletjs.com/)
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Hosting/DB**: [Firebase](https://firebase.google.com/) (Hosting & Firestore)
