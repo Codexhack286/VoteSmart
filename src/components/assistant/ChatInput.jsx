@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PropTypes from 'prop-types';
 import { Send } from 'lucide-react';
 
 export default function ChatInput({ onSendMessage, isLoading }) {
@@ -25,10 +26,16 @@ export default function ChatInput({ onSendMessage, isLoading }) {
       <button
         type="submit"
         disabled={!text.trim() || isLoading}
+        aria-label="Send message"
         className="bg-[#2563EB] text-white rounded-xl px-5 h-[50px] flex items-center justify-center hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shrink-0 shadow-sm font-medium"
       >
-        <Send className="w-5 h-5 ml-0.5" />
+        <Send className="w-5 h-5 ml-0.5" aria-hidden="true" />
       </button>
     </form>
   );
 }
+
+ChatInput.propTypes = {
+  onSendMessage: PropTypes.func.isRequired,
+  isLoading: PropTypes.bool.isRequired,
+};

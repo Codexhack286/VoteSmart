@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+
 export default function FactRow({ claim, evidence, source, idx }) {
   return (
     <tr className={`border-b border-slate-100 hover:bg-slate-50 transition-colors ${idx % 2 !== 0 ? 'bg-slate-50/50' : 'bg-white'}`}>
@@ -19,3 +21,10 @@ export default function FactRow({ claim, evidence, source, idx }) {
     </tr>
   );
 }
+
+FactRow.propTypes = {
+  claim: PropTypes.string.isRequired,
+  evidence: PropTypes.string.isRequired,
+  source: PropTypes.string,
+  idx: PropTypes.number.isRequired,
+};

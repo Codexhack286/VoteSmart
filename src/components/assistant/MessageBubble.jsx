@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import { Bot } from 'lucide-react';
 
 export default function MessageBubble({ message }) {
@@ -8,7 +9,7 @@ export default function MessageBubble({ message }) {
       <div className={`flex items-end gap-2 max-w-[85%] md:max-w-[75%] ${isAI ? 'flex-row' : 'flex-row-reverse'}`}>
         {isAI && (
           <div className="w-8 h-8 rounded-full bg-[#1B3A6B] flex items-center justify-center shrink-0 mb-1 shadow-sm">
-            <Bot className="w-5 h-5 text-white" />
+            <Bot className="w-5 h-5 text-white" aria-hidden="true" />
           </div>
         )}
         <div 
@@ -29,3 +30,12 @@ export default function MessageBubble({ message }) {
     </div>
   );
 }
+
+MessageBubble.propTypes = {
+  message: PropTypes.shape({
+    role: PropTypes.string.isRequired,
+    text: PropTypes.string.isRequired,
+    timestamp: PropTypes.instanceOf(Date),
+    isError: PropTypes.bool,
+  }).isRequired,
+};

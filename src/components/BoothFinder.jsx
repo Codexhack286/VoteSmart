@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import PropTypes from 'prop-types';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { MapPin, Search, Navigation } from 'lucide-react';
@@ -25,6 +26,11 @@ function RecenterMap({ lat, lon }) {
   }, [lat, lon, map]);
   return null;
 }
+
+RecenterMap.propTypes = {
+  lat: PropTypes.number.isRequired,
+  lon: PropTypes.number.isRequired,
+};
 
 export default function BoothFinder() {
   const [pincode, setPincode] = useState('');
@@ -74,7 +80,7 @@ export default function BoothFinder() {
     <div className="flex flex-col h-full bg-white rounded-2xl overflow-hidden shadow-md border border-slate-100">
       <div className="p-6 bg-white border-b border-slate-100">
         <h2 className="text-xl font-bold text-[#1B3A6B] flex items-center gap-2 mb-2">
-          <MapPin className="w-5 h-5 text-[#2563EB]" />
+          <MapPin className="w-5 h-5 text-[#2563EB]" aria-hidden="true" />
           Find Your Polling Booth
         </h2>
         <p className="text-sm text-slate-500 mb-6">
@@ -83,7 +89,7 @@ export default function BoothFinder() {
 
         <form onSubmit={handleSearch} className="flex gap-3">
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" aria-hidden="true" />
             <input
               type="text"
               value={pincode}
@@ -98,7 +104,7 @@ export default function BoothFinder() {
             disabled={isSearching}
             className="px-6 py-2.5 bg-[#2563EB] text-white font-medium rounded-xl hover:bg-blue-700 disabled:opacity-50 transition-colors flex items-center gap-2 shrink-0 shadow-sm"
           >
-            <Navigation className="w-4 h-4" />
+            <Navigation className="w-4 h-4" aria-hidden="true" />
             {isSearching ? 'Searching…' : 'Search'}
           </button>
         </form>
