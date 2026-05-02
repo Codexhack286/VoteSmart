@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
+import PropTypes from 'prop-types';
 
 const PersonaContext = createContext();
 
@@ -33,5 +34,9 @@ export function PersonaProvider({ children }) {
     </PersonaContext.Provider>
   );
 }
+
+PersonaProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};
 
 export const usePersona = () => useContext(PersonaContext);

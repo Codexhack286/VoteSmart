@@ -1,5 +1,5 @@
 import { ExternalLink, Landmark } from 'lucide-react';
-import { ECI_LINKS } from '../../lib/eciLinks';
+import { ECI_LINKS } from '../../lib/constants';
 
 export default function ECIResourceBar() {
   return (

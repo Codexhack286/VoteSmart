@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import PropTypes from 'prop-types';
 
 const TOTAL_QUESTIONS = 3;
 
@@ -226,3 +227,17 @@ export default function QuizModal({ stage, onClose }) {
     </div>
   );
 }
+
+QuizModal.propTypes = {
+  stage: PropTypes.shape({
+    id: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    quiz: PropTypes.arrayOf(PropTypes.shape({
+      question: PropTypes.string.isRequired,
+      options: PropTypes.arrayOf(PropTypes.string).isRequired,
+      correctIndex: PropTypes.number.isRequired,
+      explanation: PropTypes.string.isRequired,
+    })).isRequired,
+  }).isRequired,
+  onClose: PropTypes.func.isRequired,
+};

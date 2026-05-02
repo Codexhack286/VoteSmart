@@ -163,6 +163,8 @@ export default function ElectionSimulation() {
                 key={s.id}
                 onClick={() => { if (idx <= currentStep || isCompleted) { setCurrentStep(idx); setShowQuiz(false); } }}
                 disabled={idx > currentStep && !isCompleted}
+                aria-label={`Go to ${s.title} stage`}
+                aria-current={isCurrent ? 'step' : undefined}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 shrink-0 ${
                   isCurrent
                     ? 'bg-gradient-to-r ' + m.gradient + ' text-white shadow-md scale-[1.02]'
@@ -294,6 +296,7 @@ export default function ElectionSimulation() {
                       <button
                         key={i}
                         onClick={() => setVotedCandidate(i)}
+                        aria-label={`Vote for ${cand}`}
                         className={`w-full p-4 rounded-xl border-2 flex justify-between items-center transition-all duration-200 ${
                           votedCandidate === i
                             ? 'border-[#2563EB] bg-blue-50 shadow-sm'
@@ -350,6 +353,8 @@ export default function ElectionSimulation() {
                     <div
                       className={`w-full bg-gradient-to-t ${party.color} rounded-t-lg animate-grow-bar shadow-sm`}
                       style={{ height: `${party.pct}%`, transformOrigin: 'bottom', animationDelay: `${i * 0.2}s` }}
+                      role="img"
+                      aria-label={`${party.name}: ${party.seats} seats`}
                     />
                     <span className="text-xs font-bold text-slate-600">{party.name}</span>
                   </div>

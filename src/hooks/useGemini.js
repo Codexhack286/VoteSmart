@@ -23,12 +23,30 @@ export function useGemini() {
       const model = genAI.getGenerativeModel({
         model: 'gemini-2.5-flash',
         systemInstruction: systemPrompt,
+        safetySettings: [
+          { category: 'HARM_CATEGORY_HATE_SPEECH', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_HARASSMENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_SEXUALLY_EXPLICIT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+          { category: 'HARM_CATEGORY_DANGEROUS_CONTENT', threshold: 'BLOCK_MEDIUM_AND_ABOVE' },
+        ],
       });
 
       const history = messages.map((m) => ({
         role: m.role === 'ai' ? 'model' : 'user',
         parts: [{ text: m.text }],
       }));
+
+      // Few-shot example for structural consistency
+      if (history.length === 0) {
+        history.push({
+          role: 'user',
+          parts: [{ text: 'How do I register to vote?' }],
+        });
+        history.push({
+          role: 'model',
+          parts: [{ text: 'To register as a new voter, you need to fill out Form 6. You can do this online through the NVSP portal or the Voter Helpline app. Do you have your age and address proof ready?' }],
+        });
+      }
 
       const chat = model.startChat({ history });
       const result = await chat.sendMessage(text);
